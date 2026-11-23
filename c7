@@ -1,0 +1,23 @@
+install.packages("wooldridge")
+install.packages("dplyr")
+install.packages("car")
+library(wooldridge)
+library(car)
+data(wage2)
+#part i
+model1<-lm(lwage~educ+exper+tenure+married+black+south+urban, data=wage2)
+summary(model1)
+#holding other facotrs constant, blacks earn 18.88% less than non blacks
+df<-wage2
+expersq<-df$exper^2
+tenuresq<- df$tenure^2
+model2<-lm(lwage~educ+exper+I(exper^2)+tenure+I(tenure^2)+married+black+south+urban, data=wage2)
+summary(model2)
+#H0: b3=b5=0
+linearHypothesis(model2,c("I(exper^2)=0","I(tenure^2)=0"))
+print(ftest)
+#our significance level is 0.02 which is < than the F stat i.e 0.3549 hence we fail to reject null, and hence they are jointly insignifant
+#part iii
+model4<-lm(lwage~educ+exper+tenure+married+black+south+urban+educ*black, data=wage2)
+summary(model4)
+#h0:b8=0
