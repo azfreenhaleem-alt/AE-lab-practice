@@ -27,3 +27,4 @@ cbind(OLS_coef    = coef(ols),
       FGLS_coef   = coef(fgls),
       FGLS_usual  = coeftest(fgls)[, "Std. Error"],
       FGLS_robust = coeftest(fgls, vcov = vcovHC(fgls, "HC1"))[, "Std. Error"])
+#Scatter plot: since the plot has a line and is not scattered its hetro
