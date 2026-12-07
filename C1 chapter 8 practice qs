@@ -1,13 +1,21 @@
 install.packages("wooldridge")
-install.packages("dplyr")
 install.packages("lmtest")
+install.packages("sandwich")
+install.packages("car")
 library(wooldridge)
 library(lmtest)
+library(sandwich)
+library(car)
 data("sleep75")
-df<-data("sleep75")
-model1<-lm(sleep~totwrk+educ+age+age^2+yngkid+male,data=sleep75)
-summary(model1)
-sleep75$uhat<-resid(model1)^2
-model2<-lm(uhat~male, data=sleep75)
-summary(model2)
-#as.factor converts contnous data into discrete 
+df<-sleep75
+ols<-lm(sleep~totwrk+educ+age+age^2+yngkid+male, data = sleep75)
+sleep75$uhat<-residuals(ols)^2
+var_u<-lm(uhat~male,data=sleep75)
+d0<-coef(var_u)[1]
+d1<-coef(var_u)[2]
+cat("Estimated variance for females is", d0)
+cat("Estimated variance for males is", d0+d1)
+car::linearHypothesis(var_u,"male=0") 
+bptest(ols,~male, data=sleep75)
+bptest(ols, data = sleep75)
+#fail to reject null, hence not enough evidence ofr hetroskedacity
